@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clause AI - Chat & Summarizer</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; text-align: center; }
+    textarea { width: 80%; height: 100px; margin: 10px; padding: 10px; }
+    button { padding: 10px 20px; margin: 10px; cursor: pointer; }
+    .output { background: #222; padding: 15px; border-radius: 8px; margin: 15px auto; width: 80%; }
+  </style>
+</head>
+<body>
+  <h1>🤖 Clause AI</h1>
+
+  <h2>Chat</h2>
+  <textarea id="chatInput" placeholder="Type a message..."></textarea><br>
+  <button onclick="sendChat()">Send</button>
+  <div id="chatOutput" class="output"></div>
+
+  <h2>Summarizer</h2>
+  <textarea id="sumInput" placeholder="Paste long text..."></textarea><br>
+  <button onclick="sendSummary()">Summarize</button>
+  <div id="sumOutput" class="output"></div>
+
+  <script>
+    async function sendChat() {
+      let message = document.getElementById("chatInput").value;
+      let res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+      let data = await res.json();
+      document.getElementById("chatOutput").innerText = data.response || data.error;
+    }
+
+    async function sendSummary() {
+      let text = document.getElementById("sumInput").value;
+      let res = await fetch("/summarize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      let data = await res.json();
+      document.getElementById("sumOutput").innerText = data.summary || data.error;
+    }
+  </script>
+</body>
+</html>
+
